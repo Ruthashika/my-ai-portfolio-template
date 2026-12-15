@@ -1,152 +1,89 @@
 # Clinic Appointment No-Show Analyzer
 
+<text>🚀 **Live Application:** [Open Clinic Appointment No-Show Analyzer](https://apptemplatekit--44110081-byumo6jgzeq4s3lfzq7pgd.streamlit.app/)</text>
+
 **Assignment:** T.I.M.E. Generative AI Mini-Project AI-14  
-**Application:** Streamlit · Groq API · Pandas  
-**Model:** `llama-3.3-70b-versatile`
+**Technologies:** Python · Streamlit · Pandas · Plotly · Groq API  
+**AI Model:** `llama-3.3-70b-versatile`
 
-## Problem
+## Overview
 
-Clinic administrators need a simple way to understand appointment no-show patterns and prepare friendly reminder messages. This application analyzes appointment operations data and highlights patterns by weekday, time slot, booking lead time, and SMS status.
-
-The app is not a medical tool and does not make decisions about patient care.
-
-## Dataset
-
-The included `data/appointments.csv` contains 180 synthetic appointment records. It uses the required columns:
-
-- `appointment_id`
-- `department`
-- `weekday`
-- `time_slot`
-- `days_booked_ahead`
-- `sms_sent`
-- `no_show`
-
-The sample data is generated for demonstration and testing. Do not upload real patient records, personal information, or confidential data.
+A Generative AI-powered Streamlit application that helps clinic administrators analyze appointment no-show patterns and generate friendly appointment reminder messages.
 
 ## Features
 
-- CSV upload and data preview
-- Required-column, empty-file, value, and duplicate-ID validation
-- Department, weekday, time-slot, and SMS filters
-- Pandas calculations for counts and no-show rates
-- Weekday-by-time-slot heatmap
-- Breakdown tables for weekday, time slot, booking lead time, and SMS status
-- Groq-generated plain-language summary and operational suggestions
-- Three general SMS reminder drafts with character counts
-- Light Streamlit theme
+- CSV upload, preview, and data validation.
+- Appointment statistics and no-show rate calculations.
+- Interactive weekday and time-slot heatmap.
+- Filters for department, weekday, time slot, and SMS status.
+- Detailed appointment pattern analysis.
+- AI-generated insights and operational suggestions using Groq.
+- Three SMS reminder drafts with character counts.
 
-## Setup
+## Dataset
 
-Use Python 3.10 or later.
+Includes **180 synthetic appointment records** with the following columns:
 
-1. Extract the project folder.
-2. Open a terminal in the project folder.
-3. Create and activate a virtual environment.
-4. Install dependencies:
+`appointment_id`, `department`, `weekday`, `time_slot`, `days_booked_ahead`, `sms_sent`, `no_show`.
 
-```bash
-python -m venv .venv
-```
+Synthetic data is used for demonstration and testing. Do not upload real patient records or confidential information.
 
-Windows PowerShell:
+## Technologies Used
 
-```powershell
-.venv\Scripts\Activate.ps1
-```
+| Technology | Purpose |
+|---|---|
+| Python | Application development |
+| Streamlit | Web interface |
+| Pandas | Data processing and analysis |
+| Plotly | Data visualization |
+| Groq API | Generative AI integration |
+| Pytest | Automated testing |
 
-macOS or Linux:
+## Setup and Execution
 
-```bash
-source .venv/bin/activate
-```
+**Prerequisite:** Python 3.10 or later.
 
-Install packages:
+Install dependencies from the repository root:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-## Configure the Groq API key
-
-Copy `.env.example` to `.env` and replace the placeholder with your own key:
+Configure your Groq API key in `4-mini project/.env`:
 
 ```env
 GROQ_API_KEY=your_actual_groq_api_key
 ```
 
-Never commit `.env` or share your API key. The application reads the key from the environment or Streamlit Secrets.
+For Streamlit Cloud, add the key under App Settings → Secrets.
 
-For Streamlit Community Cloud, add `GROQ_API_KEY` in the app's Secrets settings:
-
-```toml
-GROQ_API_KEY = "your_actual_groq_api_key"
-```
-
-## Run locally
+Run the application from the repository root:
 
 ```bash
-python -m streamlit run app.py
+python -m streamlit run "4-mini project/app.py"
 ```
 
-The app opens in your browser. It starts with the included synthetic sample data. To analyze another file, upload a CSV and turn off the sample-data checkbox.
+## AI Workflow and Responsible AI
 
-## AI workflow and prompts
-
-1. Pandas validates and cleans the uploaded dataset.
-2. Pandas calculates all totals, averages, group counts, and no-show rates.
-3. The app creates a small aggregate-only payload containing totals and grouped rates.
-4. Only this aggregate payload is sent to Groq. Appointment IDs and individual rows are not sent.
-5. The system prompt in `prompts/analysis_prompt.txt` asks for a JSON summary, operational suggestions, and exactly three general reminders.
-6. The app validates the response structure, checks for restricted medical language, and rejects reminders that are empty or 160 characters or longer.
-
-The separate `prompts/reminder_prompt.txt` contains the reminder-only prompt specification.
-
-## Responsible AI checks
-
-- No medical advice, diagnoses, treatments, prescriptions, or health-condition references are allowed.
-- Only aggregate appointment counts and rates are sent to the model.
-- The model is instructed not to infer causation from SMS associations.
-- Invalid JSON, missing response sections, empty output, and unsafe content are rejected with a UI message.
-- Use synthetic data only. Do not upload real patient records or confidential data.
+- Pandas validates the dataset and calculates appointment statistics.
+- Only aggregate statistics are sent to the Groq API; individual appointment rows and IDs are not shared.
+- AI generates summaries, operational suggestions, and general reminder drafts.
+- AI responses are validated for structure and restricted content.
+- The application does not provide medical advice or make patient-care decisions.
 
 ## Testing
 
-Run:
+Run automated tests from the repository root:
 
 ```bash
-python -m pytest -q
+python -m pytest -q "4-mini project/tests"
 ```
 
-The test suite checks data validation, missing columns, duplicate IDs, invalid categories, negative lead times, Pandas rate calculations, empty groups, lead-time buckets, AI safety filtering, and aggregate output shape.
-
-See `test-log.md` for the test record and prompt-change note.
-
-## Deployment to Streamlit Community Cloud
-
-1. Push this project to a GitHub repository.
-2. Open Streamlit Community Cloud and create a new app.
-3. Select the repository, branch, and `app.py`.
-4. Add `GROQ_API_KEY` under the app's Secrets settings.
-5. Deploy and test the live app with the included sample CSV.
-
-**Live app link:** Add your deployed Streamlit URL here after deployment.
-
-## Suggested Git workflow
-
-```bash
-git init
-git add .
-git commit -m "Build clinic appointment no-show analyzer"
-git add tests prompts data README.md
-git commit -m "Add synthetic data, prompts, and validation tests"
-git add .
-git commit -m "Complete dashboard and responsible AI checks"
-```
+See `4-mini project/test-log.md` for the test record.
 
 ## Limitations
 
-- The synthetic dataset is illustrative and should not be treated as a real clinic forecast.
-- Patterns are associations, not proof of cause.
-- AI output depends on Groq availability and the configured model.
-- The application does not provide medical advice or patient-level predictions.
+- The dataset is synthetic and intended for demonstration.
+- Observed patterns do not establish causation.
+- AI-generated output depends on Groq API availability.
+- This application is not intended for clinical decision-making.
