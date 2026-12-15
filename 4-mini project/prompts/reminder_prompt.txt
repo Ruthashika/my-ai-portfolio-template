@@ -1,0 +1,1 @@
+Write exactly three friendly, general appointment reminder SMS messages. Each must be shorter than 160 characters. Do not include patient names, health information, diagnoses, treatments, or invented dates or times. Return a JSON array of three strings.
