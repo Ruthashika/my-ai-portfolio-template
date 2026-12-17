@@ -21,7 +21,8 @@ Yours sincerely,
 
 Ashika Ruth M.J.
 Computer Science and Engineering Student
-Email: Your Email Address
+
+Email: ashikaruth8@gmail.com
 Phone: Your Phone Number
 LinkedIn: Your LinkedIn Profile
 GitHub: Your GitHub Profile
