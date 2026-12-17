@@ -1,6 +1,7 @@
 # My AI Portfolio
 
 **Name:** Ashika Ruth M.J.  
+**Reg.No:** 44110081  
 **Course:** T.I.M.E. Generative AI Module  
 **Batch / Year:** 2026
 
