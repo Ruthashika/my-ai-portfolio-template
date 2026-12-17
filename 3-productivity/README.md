@@ -1,21 +1,27 @@
-# 3-productivity
-#Email drafter
+JOB APPLICATION EMAIL
 
-Respected Sir/Madam,
+To: Hiring Manager 
+Subject: Application for the Position of Software Developer Intern
+
+Dear Hiring Manager,
 
 I hope this email finds you well.
 
-I am [Your Name], a student of [Department Name], [Year/Section]. I am writing to respectfully bring to your attention [briefly mention the purpose of the email].
+My name is Ashika Ruth M.J., and I am writing to express my interest in the Software Developer Intern position at your organization.
 
-I would be grateful if you could kindly consider my request and guide me regarding the same.
+I am currently pursuing my undergraduate degree in Computer Science and Engineering. I have foundational knowledge of Python, Java, C, HTML, and Data Analytics. I am also actively developing my skills in Artificial Intelligence, Machine Learning, and Software Development through practical projects.
 
-Thank you for your valuable time and consideration.
+I am eager to learn new technologies, improve my technical abilities, and gain practical industry experience. I would appreciate the opportunity to contribute to your organization while learning from experienced professionals.
 
-Yours sincerely,  
-[Your Name]  
-[Register Number]  
-[Department / Year / Section]
+Please find my resume attached for your consideration. I would be grateful for an opportunity to discuss my application further.
 
-#PPT prompt
+Thank you for your time and consideration. I look forward to hearing from you.
 
-Create a very minimal, professional PowerPoint presentation for my Streamlit project tittled "Clinic Appointment No-Show Analyzer". Use a clean, modern design with minimal text, simple visuals, and a light theme. Cover the project overview, problem statement, objectives, technologies used (Streamlit, Python, Pandas, Groq API), key features, dashboard insights, and conclusion. Keep it to 6 to 7 slides, with a polished academic presentation style.
+Yours sincerely,
+
+Ashika Ruth M.J.
+Computer Science and Engineering Student
+Email: Your Email Address
+Phone: Your Phone Number
+LinkedIn: Your LinkedIn Profile
+GitHub: Your GitHub Profile
