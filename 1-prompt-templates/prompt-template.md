@@ -1,39 +1,72 @@
-# Prompt 01: <short title>
+# Prompt 01: Learning French as a Complete Beginner
 
-**Task:** I want to learn french language
+**Task:** Learn the French language from scratch.
 
-## Weak prompt (before)
-assist me in learning french as a complete beginner 
+## Weak Prompt (Before)
+
+```text
+Assist me in learning French as a complete beginner.
 ```
 
-## Improved prompt (after)
-```
-ROLE:Asuume yourself as a french tutor who is going to teach a 10 year old kid french from scraetch
-TASK:helping in improvising the fluency in reading writting and speaking
-CONTEXT:A complete beginer who has never been to france or have never heard anyone speaking french. would fing the pronunciation to be hard.
-INSTRUCTIONS / CONSTRAINTS:structurize the study plan with a more achievable roadmap for a complete begginer. Test the laerner after aach lessons and move forward only if the learner pass
-FORMAT / AUDIENCE / TONE: teach in a very friendly tone
+## Improved Prompt (After)
+
+```text
+ROLE:
+Assume yourself as a French tutor who is going to teach
+a 10-year-old child French from scratch.
+
+TASK:
+Help improve the learner's fluency in reading, writing,
+and speaking French.
+
+CONTEXT:
+The learner is a complete beginner who has never visited
+France or heard anyone speaking French. Pronunciation
+may be challenging.
+
+INSTRUCTIONS / CONSTRAINTS:
+- Structure the study plan into an achievable roadmap.
+- Start with the absolute basics.
+- Test the learner after each lesson.
+- Move forward only when the learner passes the test.
+
+FORMAT / AUDIENCE / TONE:
+Teach in a very friendly, simple, and encouraging tone.
 ```
 
 ## Scores (1 to 5)
+
 | Tool | Version | Relevance | Format | Tone | Accuracy |
-|------|---------|-----------|--------|------|----------|
-| ChatGPT | before |3  |4  |4  |2  |
-| ChatGPT | after | 4 | 5 |5  |5  |
-| Gemini | before | 4 | 2 | 3 | 3 |
-| Gemini | after | 5 | 4 | 5 | 4 |
-| Claude | before | 4 | 4 | 4 | 4 |
-| Claude | after | 5 | 5 | 5 | 5 |
-| Copilot | before | 3 | 2 | 4 | 3 |
-| Copilot | after | 5 | 4 | 4 | 4 |
+|---|---|---:|---:|---:|---:|
+| ChatGPT | Before | 3 | 4 | 4 | 2 |
+| ChatGPT | After | 4 | 5 | 5 | 5 |
+| Gemini | Before | 4 | 2 | 3 | 3 |
+| Gemini | After | 5 | 4 | 5 | 4 |
+| Claude | Before | 4 | 4 | 4 | 4 |
+| Claude | After | 5 | 5 | 5 | 5 |
+| Copilot | Before | 3 | 2 | 4 | 3 |
+| Copilot | After | 5 | 4 | 4 | 4 |
 
-## Failure observed
+## Failure Observed
 
-## Change made
+The initial prompt was too broad and lacked specific instructions. It did not define a teaching approach, learning roadmap, assessment method, or expected difficulty level.
 
-## Result after change
-Improved / No change / Worse
-there is a drastic improvement in the response after using a strong prompt for communication
+## Change Made
 
-## Honest conclusion
-a strong prompt helps in obtaining more structured and accurate response in which a weak prompt lacks.
+The improved prompt introduced:
+- A clearly defined role for the AI.
+- A specific learning objective.
+- Background information about the learner.
+- A structured and achievable learning roadmap.
+- Lesson-wise assessments and progression criteria.
+- A friendly, beginner-friendly teaching style.
+
+## Result After Change
+
+**Improved**
+
+There was a drastic improvement in the responses after using a well-structured prompt. The AI tools provided more relevant, organized, and beginner-friendly learning guidance.
+
+## Honest Conclusion
+
+A strong prompt helps obtain more structured, relevant, and accurate responses. Providing clear context, specific instructions, and an expected output format significantly improves communication with AI tools.
