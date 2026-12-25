@@ -7,12 +7,16 @@
 ```text
 2-ai-coding/
 │
+├── 2-ai-coding.png
 ├── file_extraction.py
 ├── log.md
-├── README.md
-├── .env.example
-└── requirements.txt
+├── bug-fix-report.md
+└── README.md
 ```
+
+The folder contains the AI Invoice Extractor source code, extraction log, sample invoice documentation, and debugging report.
+
+The `bug-fix-report.md` currently includes a standalone Python debugging demonstration. It should not be interpreted as proof of a verified bug fix in the Invoice Extractor itself.
 
 ## Sample Inputs
 
