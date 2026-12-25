@@ -24,7 +24,7 @@ I am a Computer Science and Engineering student interested in exploring Artifici
 | 1 | [day 1](day%201/) | Hallucination log and AI tool comparison |
 | 2 | [1-prompt-templates](1-prompt-templates/) | Five prompts with before-and-after comparisons and scores |
 | 3–4 | [2-ai-coding](2-ai-coding/) | AI-generated code, bug identification and fixes |
-| 4 | [3-productivity](3-productivity/) | Document summary, professional email and presentation outline |
+| 4 | [3-productivity](3-productivity/) | AI productivity summary, professional job application email and Clinic Appointment No-Show Analyzer presentation |
 | 5 | [4-mini project](4-mini%20project/) | Clinic Appointment No-Show Analyzer |
 | 5 | [5-reflection.md](5-reflection.md) | My learning experience, AI strengths and limitations |
 
