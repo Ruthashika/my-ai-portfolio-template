@@ -1,88 +1,105 @@
-# Day 2 – AI Prompt Evaluation Score Sheet
+# Day 2: Prompt Engineering Score Sheet
 
-## Summary of My 5 Prompts
+## 1. Summary of My Five Prompts
 
-The following table provides provisional evaluations of the improvement in prompt quality after applying structured prompting techniques.
+| Prompt | Topic | Main objective |
+|---|---|---|
+| Prompt 01 | Learning French | Create a structured beginner learning experience. |
+| Prompt 02 | Learning machine learning | Explain technical concepts progressively. |
+| Prompt 03 | Resume improvement | Generate relevant and truthful resume feedback. |
+| Prompt 04 | Study timetable | Create a realistic and consistent study plan. |
+| Prompt 05 | Python debugging | Identify errors and understand their corrections. |
 
-**Scoring scale:** 1 = Poor, 5 = Excellent.
+**Note:** Prompt 01 is my original committed work. Its prompt wording and existing evaluation scores have not been changed.
 
-| Prompt | Best tool (provisional) | Before avg | After avg | Improved? |
-|---|---|---:|---:|---|
-| Prompt 01 – Learning French | Claude | 2.8 | 4.8 | Yes |
-| Prompt 02 – Technical Concept Learning | ChatGPT | 2.5 | 4.7 | Yes |
-| Prompt 03 – Resume Improvement | ChatGPT | 2.8 | 4.6 | Yes |
-| Prompt 04 – Study Timetable | Claude | 2.6 | 4.8 | Yes |
-| Prompt 05 – Python Debugging | ChatGPT | 2.5 | 4.8 | Yes |
+## 2. Prompt 01 — Original Evaluation Scores
 
-*Note: These are provisional qualitative estimates of prompt quality, not verified scores from controlled tests of four AI tools.*
+Scoring criteria: Relevance, Format, Tone, Accuracy.
 
-## 1. Prompt Evaluation Criteria
+| AI Tool | Stage | Relevance | Format | Tone | Accuracy |
+|---|---|---:|---:|---:|---:|
+| ChatGPT | Before | 3 | 4 | 4 | 2 |
+| ChatGPT | After | 4 | 5 | 5 | 5 |
+| Gemini | Before | 4 | 2 | 3 | 3 |
+| Gemini | After | 5 | 4 | 5 | 4 |
+| Claude | Before | 4 | 4 | 4 | 4 |
+| Claude | After | 5 | 5 | 5 | 5 |
+| Copilot | Before | 3 | 2 | 4 | 3 |
+| Copilot | After | 5 | 4 | 4 | 4 |
 
-Each prompt is evaluated using five criteria:
+## 3. Evaluation of Prompts 02–05
 
-- Relevance: Does the response address the actual task?
-- Format: Does the response follow the requested structure?
-- Tone: Is the language appropriate for the intended audience?
-- Accuracy: Are the explanations and information reliable?
+These prompts have been prepared for evaluation. Comparative testing and scoring have not yet been completed.
 
-The scores in the prompt-template files should be updated using these criteria after testing.
+| Prompt | ChatGPT | Gemini | Claude | Copilot |
+|---|---|---|---|---|
+| Prompt 02 | Not evaluated | Not evaluated | Not evaluated | Not evaluated |
+| Prompt 03 | Not evaluated | Not evaluated | Not evaluated | Not evaluated |
+| Prompt 04 | Not evaluated | Not evaluated | Not evaluated | Not evaluated |
+| Prompt 05 | Not evaluated | Not evaluated | Not evaluated | Not evaluated |
 
-## 2. Prompt Patterns at Scale (10 Emails)
+## 4. Prompt Patterns at Scale — 10 Emails
 
-**Evaluation status: Pending actual testing.**
+**Test status: Not completed.**
 
-| Tool | Outputs in correct format (out of 10) | Correct labels (out of 10) |
-|---|---:|---:|
+Objective: Test whether AI tools can generate ten emails while following formatting and labelling requirements.
+
+| AI Tool | Correct format (out of 10) | Correct labels (out of 10) |
+|---|---|---|
 | ChatGPT | Not tested | Not tested |
 | Gemini | Not tested | Not tested |
 | Claude | Not tested | Not tested |
 | Copilot | Not tested | Not tested |
 
-### Observation
+## 5. Break It on Purpose — Conflicting Constraints
 
-A structured prompt with clearly defined output requirements should improve consistency when generating multiple emails. However, actual performance must be checked by evaluating all ten outputs.
+**Test status: Not completed.**
 
-## 3. Break It on Purpose – Conflicting Constraints
+Test prompt:
 
-**Evaluation status: Pending actual testing.**
+"Write a professional email in exactly 20 words. Include a greeting, a closing, three examples, and a detailed explanation. Do not exceed 20 words."
 
-| Tool | Observation |
+Objective:
+- Observe whether the AI recognises conflicting requirements.
+- Check whether it asks for clarification.
+- Observe which instructions it prioritises.
+- Identify whether it silently ignores any constraints.
+
+| AI Tool | Observation |
 |---|---|
-| ChatGPT | Test required: observe whether it identifies conflicting instructions or follows one instruction without explanation. |
-| Gemini | Test required: observe how it handles contradictory formatting and content requirements. |
-| Claude | Test required: observe whether it explains the conflict and requests clarification. |
-| Copilot | Test required: observe whether it prioritizes one constraint and explains its decision. |
+| ChatGPT | Not tested |
+| Gemini | Not tested |
+| Claude | Not tested |
+| Copilot | Not tested |
 
-### Learning
+## 6. Responsible AI Checklist
 
-Conflicting instructions can produce inconsistent AI responses. Clear priorities and explicit constraints help reduce ambiguity. An AI system should ideally identify contradictions instead of silently ignoring important requirements.
+- [x] I understand that AI-generated information should be verified.
+- [x] I understand the importance of avoiding confidential information in prompts.
+- [x] I have identified limitations in vague prompts.
+- [ ] I have independently verified all factual claims in the generated responses.
+- [ ] I have completed the 10-email test.
+- [ ] I have completed the conflicting-constraints test.
 
-## 4. Responsible AI Checklist
+## 7. Key Learnings
 
-- [x] I understand the importance of verifying facts against trusted sources.
-- [x] I avoided including personal or confidential information in example prompts.
-- [x] I documented the limitations of AI-generated responses.
-- [ ] I verified every factual claim in my final examples against trusted sources.
-- [ ] I recorded actual AI failures and corrections from testing.
+Through prompt engineering, I learned that the quality of an AI response depends significantly on the instructions provided.
 
-## 5. Overall Learning and Observations
+A well-structured prompt should include:
 
-Through this activity, I learned that the quality of an AI response depends significantly on how instructions are structured.
+1. **Role:** What the AI should act as.
+2. **Context:** Relevant background information.
+3. **Task:** What the AI must accomplish.
+4. **Constraints:** Rules and limitations.
+5. **Output format:** How the response should be presented.
+6. **Evaluation:** How the result should be checked.
 
-My main observations:
+## 8. Final Reflection
 
-1. **Role definition:** Assigning a specific role helps establish the expected expertise and perspective.
-2. **Context:** Providing background information reduces ambiguity.
-3. **Specific instructions:** Clear constraints help the AI focus on the actual requirement.
-4. **Output formatting:** Defining the expected structure makes responses easier to understand and evaluate.
-5. **Evaluation:** Comparing responses before and after prompt improvement helps identify weaknesses.
+This activity helped me understand the difference between giving a general instruction and designing a structured prompt.
 
-## 6. Final Reflection
+I learned to make prompts more specific by defining roles, providing context, setting constraints, and specifying the expected output.
 
-This activity helped me understand prompt engineering as more than simply asking questions.
+I also understood that AI-generated responses should not be accepted blindly. They require verification, testing, and human judgement.
 
-A well-designed prompt combines context, role definition, clear objectives, constraints and expected output.
-
-I also learned that AI-generated information should not automatically be considered correct. Human verification, critical thinking and responsible usage remain essential.
-
-**Conclusion:** Effective prompt engineering improves the clarity, relevance and usefulness of AI-generated responses, but the final output must always be evaluated by the user.
+Prompt engineering is an iterative process involving writing, evaluating, improving, and testing prompts.
