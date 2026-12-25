@@ -1,9 +1,9 @@
-
+```python
 import streamlit as st
-import json
 import os
 from groq import Groq
 from dotenv import load_dotenv
+from invoice_parser import parse_invoice_response
 
 load_dotenv()
 
@@ -69,7 +69,7 @@ if st.button("Extract Invoice Details"):
                     temperature=0
                 )
 
-                result = json.loads(
+                result = parse_invoice_response(
                     response.choices[0].message.content
                 )
 
@@ -95,8 +95,12 @@ if st.button("Extract Invoice Details"):
 
             st.success("Invoice details saved successfully!")
 
-        except (json.JSONDecodeError, TypeError):
-            st.error("Could not process the AI response. Please try again.")
+        except (ValueError, TypeError):
+            st.error(
+                "Could not process the AI response. "
+                "Please try again."
+            )
 
         except Exception as e:
             st.error(f"Error: {e}")
+```
