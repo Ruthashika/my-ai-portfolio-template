@@ -1,4 +1,3 @@
-```python
 import streamlit as st
 import os
 from groq import Groq
@@ -97,10 +96,8 @@ if st.button("Extract Invoice Details"):
 
         except (ValueError, TypeError):
             st.error(
-                "Could not process the AI response. "
-                "Please try again."
+                "Could not process the AI response. Please try again."
             )
 
         except Exception as e:
             st.error(f"Error: {e}")
-```
