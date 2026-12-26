@@ -10,7 +10,7 @@ The objective was to improve the application's ability to process JSON responses
 
 **Project Name:** AI Invoice Extractor
 
-**Technology Used:**
+**Technologies Used:**
 - Python
 - Streamlit
 - Groq API
@@ -21,11 +21,10 @@ The objective was to improve the application's ability to process JSON responses
 
 The original application used Python's `json.loads()` directly on the AI model's response.
 
-However, an AI model may return JSON wrapped inside Markdown code fences instead of returning pure JSON.
+However, an AI model may return JSON wrapped inside Markdown code fences instead of returning plain JSON.
 
-For example:
+For example, the AI may return:
 
-```text
 ```json
 {
     "name": "ABC Technologies",
@@ -33,9 +32,8 @@ For example:
     "payment": "15000"
 }
 ```
-```
 
-Passing this complete response directly to `json.loads()` causes a JSON parsing error.
+When Markdown code fences are included around the JSON, passing the entire response directly to `json.loads()` causes a JSON parsing error.
 
 ## 4. Root Cause
 
@@ -108,7 +106,7 @@ The extracted information was displayed successfully, and the application showed
 
 This exercise demonstrates practical AI-assisted debugging using a Python-based invoice extraction application.
 
-The original JSON parsing limitation was addressed by creating a reusable parser and integrating it into the application.
+The JSON parsing limitation was addressed by creating a reusable parser and integrating it into the application.
 
 Five automated tests passed, and the application successfully extracted information from a sample invoice.
 
@@ -116,4 +114,4 @@ This exercise demonstrates the importance of understanding errors, implementing 
 
 ---
 
-**Evidence:** Five passing automated tests and a successful Streamlit application run.standalone debugging demonstration. It is not a verified modification to the Clinic Appointment No-Show Analyzer project.
+**Evidence:** Five passing automated tests and a successful Streamlit application run.
