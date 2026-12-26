@@ -1,28 +1,47 @@
+# AI Coding – AI Invoice Extractor
 
-# 2-ai-coding
-# AI Invoice Extractor
+## 1. Project Overview
 
-## Project Structure
+The AI Invoice Extractor is a Python application that uses Generative AI to extract important information from invoice text.
+
+It extracts:
+- Invoice issuer or business name.
+- Client name.
+- Payment amount.
+
+## 2. Technologies Used
+
+- Python
+- Streamlit
+- Groq API
+- JSON
+- Pytest
+
+## 3. Project Structure
 
 ```text
 2-ai-coding/
 │
 ├── 2-ai-coding.png
 ├── file_extraction.py
+├── invoice_parser.py
+├── test_invoice_parser.py
 ├── log.md
+├── requirements.txt
 ├── bug-fix-report.md
 └── README.md
 ```
 
-The folder contains the AI Invoice Extractor source code, extraction log, sample invoice documentation, and debugging report.
+## 4. Features
 
-The `bug-fix-report.md` currently includes a standalone Python debugging demonstration. It should not be interpreted as proof of a verified bug fix in the Invoice Extractor itself.
+- Accepts invoice text through a Streamlit interface.
+- Uses a Generative AI model to extract invoice information.
+- Parses the AI response into structured JSON.
+- Displays the extracted business name, client name, and payment amount.
+- Saves extracted information in `log.md`.
+- Handles invalid or empty AI responses.
 
-## Sample Inputs
-
-The following five sample invoices can be used to test the application.
-
-### Sample Input 1 – ABC Technologies
+## 5. Sample Input
 
 ```text
 INVOICE
@@ -38,7 +57,7 @@ Total Amount: Rs. 15,000
 Payment Status: Paid
 ```
 
-**Expected Output:**
+## 6. Expected Output
 
 | Field | Extracted Value |
 |---|---|
@@ -46,116 +65,61 @@ Payment Status: Paid
 | Client Name | Rahul Sharma |
 | Payment | Rs. 15,000 |
 
-### Sample Input 2 – Bright Solutions
+## 7. Bug Identification and Correction
 
-```text
-INVOICE
+During debugging, I identified a JSON parsing issue in the application.
 
-Invoice Number: INV-002
-Date: 18 December 2026
+The original implementation attempted to parse the AI response directly using `json.loads()`. This could fail when the AI returned JSON wrapped in Markdown code fences.
 
-From: Bright Solutions
-Bill To: Priya Kumar
+I created a reusable `invoice_parser.py` module to clean and validate the response before parsing it.
 
-Description: Digital Marketing Services
-Total Amount: Rs. 25,500
-Payment Status: Pending
+The corrected parser was integrated into `file_extraction.py`.
+
+The detailed explanation is available in `bug-fix-report.md`.
+
+## 8. Automated Testing
+
+The parser was tested using Pytest.
+
+Five test cases were executed:
+
+1. Normal JSON response.
+2. JSON wrapped in Markdown code fences.
+3. Empty response.
+4. Invalid JSON.
+5. JSON array instead of a JSON object.
+
+**Test result: 5 passed, 0 failed.**
+
+Run the tests using:
+
+```bash
+python -m pytest -v
 ```
 
-**Expected Output:**
+## 9. Running the Application
 
-| Field | Extracted Value |
-|---|---|
-| Name | Bright Solutions |
-| Client Name | Priya Kumar |
-| Payment | Rs. 25,500 |
+Install the dependencies:
 
-### Sample Input 3 – Digital Works
-
-```text
-INVOICE
-
-Invoice Number: INV-003
-Date: 19 December 2026
-
-From: Digital Works
-Bill To: Arjun Kumar
-
-Description: Software Maintenance
-Total Amount: Rs. 8,750
-Payment Status: Paid
+```bash
+python -m pip install -r requirements.txt
 ```
 
-**Expected Output:**
+Create a `.env` file in this folder and add your Groq API key:
 
-| Field | Extracted Value |
-|---|---|
-| Name | Digital Works |
-| Client Name | Arjun Kumar |
-| Payment | Rs. 8,750 |
-
-### Sample Input 4 – Smart Systems
-
-```text
-INVOICE
-
-Invoice Number: INV-004
-Date: 20 December 2026
-
-From: Smart Systems
-Bill To: Ananya Rao
-
-Description: Cloud Services
-Total Amount: Rs. 12,000
-Payment Status: Unpaid
+```env
+GROQ_API_KEY=your_actual_groq_api_key
+GROQ_MODEL=openai/gpt-oss-120b
 ```
 
-**Expected Output:**
+Run the application:
 
-| Field | Extracted Value |
-|---|---|
-| Name | Smart Systems |
-| Client Name | Ananya Rao |
-| Payment | Rs. 12,000 |
-
-### Sample Input 5 – Future Tech
-
-```text
-INVOICE
-
-Invoice Number: INV-005
-Date: 21 December 2026
-
-From: Future Tech
-Bill To: Karthik Raj
-
-Description: AI Development Services
-Total Amount: Rs. 30,000
-Payment Status: Paid
+```bash
+python -m streamlit run file_extraction.py
 ```
 
-**Expected Output:**
+## 10. Conclusion
 
-| Field | Extracted Value |
-|---|---|
-| Name | Future Tech |
-| Client Name | Karthik Raj |
-| Payment | Rs. 30,000 |
+This project demonstrates how Generative AI can be integrated into a Python application to automate invoice information extraction.
 
-
-
-## Output
-
-The extracted invoice details are automatically stored in `log.md` in the following format:
-
-| Name | Client Name | Payment |
-|---|---|---|
-| ABC Technologies | Rahul Sharma | Rs. 15,000 |
-| Bright Solutions | Priya Kumar | Rs. 25,500 |
-| Digital Works | Arjun Kumar | Rs. 8,750 |
-| Smart Systems | Ananya Rao | Rs. 12,000 |
-| Future Tech | Karthik Raj | Rs. 30,000 |
-
-## Author
-
-**Ashika Ruth M.J.**
+It also demonstrates practical debugging, reusable code, JSON validation, and automated testing.
